@@ -12,9 +12,9 @@ export default function WorkspaceLayout({
       <div className="relative z-10 flex h-full min-h-0 w-full gap-0">
         <Sidebar />
 
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-transparent">
-          {children}
-        </main>
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-transparent pb-24 md:pb-0">
+  {children}
+</main>
       </div>
     </div>
   );
