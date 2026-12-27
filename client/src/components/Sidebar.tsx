@@ -48,7 +48,7 @@ export default function Sidebar() {
 
     try {
       const apiUrl =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
       await fetch(`${apiUrl}/auth/logout`, {
         method: "POST",
@@ -88,11 +88,7 @@ export default function Sidebar() {
       onMouseLeave={() => setExpanded(false)}
       onFocus={() => setExpanded(true)}
       onBlur={(event) => {
-        if (
-          !event.currentTarget.contains(
-            event.relatedTarget as Node | null
-          )
-        ) {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
           setExpanded(false);
         }
       }}
@@ -106,9 +102,7 @@ export default function Sidebar() {
         "ring-1 ring-inset ring-white/[0.04]",
         "transition-[width,border-radius] duration-500",
         "ease-[cubic-bezier(0.22,1,0.36,1)]",
-        expanded
-          ? "w-[260px] rounded-[22px]"
-          : "w-[68px] rounded-[34px]",
+        expanded ? "w-[260px] rounded-[22px]" : "w-[68px] rounded-[34px]",
       ].join(" ")}
     >
       {/* Glass reflection layer */}
@@ -233,9 +227,7 @@ export default function Sidebar() {
                   "flex h-11 w-full items-center rounded-[13px]",
                   "border border-transparent px-1.5",
                   "transition-colors duration-200",
-                  expanded
-                    ? "justify-start gap-3"
-                    : "justify-center gap-0",
+                  expanded ? "justify-start gap-3" : "justify-center gap-0",
                   "hover:border-white/[0.12] hover:bg-white/[0.08]",
                 ].join(" ")}
               >

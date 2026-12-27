@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "https://learn-ai-backend-pwo5.onrender.com/api/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
