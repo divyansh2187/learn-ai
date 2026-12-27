@@ -1836,6 +1836,11 @@ a {
 .liquid-metal-button {
   position: relative;
   display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  flex: 0 0 auto;
+
   padding: 1.5px;
   border-radius: 9999px;
   isolation: isolate;
@@ -1843,16 +1848,17 @@ a {
   text-decoration: none;
   color: #fff;
   background: #111923;
+
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
     0 0 18px rgba(97, 197, 250, 0.10);
-  transition: box-shadow 300ms ease, transform 300ms ease;
 
+  transition: box-shadow 300ms ease, transform 300ms ease;
 }
 
 .liquid-metal-button__shine {
   position: absolute;
-  inset: -180%;
+  inset: -50%;
   z-index: -1;
   background: conic-gradient(
     from 0deg,
