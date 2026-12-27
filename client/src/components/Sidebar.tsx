@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -93,9 +92,7 @@ export default function Sidebar() {
         onFocus={() => setExpanded(true)}
         onBlur={(event) => {
           if (
-            !event.currentTarget.contains(
-              event.relatedTarget as Node | null
-            )
+            !event.currentTarget.contains(event.relatedTarget as Node | null)
           ) {
             setExpanded(false);
           }
@@ -301,12 +298,13 @@ export default function Sidebar() {
         aria-label="Mobile workspace navigation"
         className={[
           "fixed bottom-[calc(env(safe-area-inset-bottom)+12px)] left-1/2 z-[100]",
-          "flex w-[min(92%,390px)] -translate-x-1/2 items-center",
-          "justify-around gap-1 rounded-full border border-white/[0.18]",
-          "bg-[#171A24]/85 px-2 py-2",
-          "shadow-[0_8px_35px_rgba(0,0,0,0.45)]",
+          "flex w-[calc(100%-24px)] max-w-[430px] -translate-x-1/2",
+          "items-center justify-between gap-1",
+          "rounded-full border border-white/20",
+          "bg-[#171A24]/95 px-2 py-2.5",
+          "shadow-[0_10px_40px_rgba(0,0,0,0.5)]",
           "backdrop-blur-2xl backdrop-saturate-150",
-          "ring-1 ring-inset ring-white/[0.06]",
+          "ring-1 ring-inset ring-white/[0.08]",
           "md:hidden",
         ].join(" ")}
       >
@@ -322,15 +320,26 @@ export default function Sidebar() {
               aria-current={active ? "page" : undefined}
               className={[
                 "flex min-w-0 flex-1 flex-col items-center justify-center",
-                "gap-1 rounded-full px-2 py-1.5",
+                "gap-1 rounded-full px-1.5 py-2",
                 "transition-all duration-200",
                 active
-                  ? "bg-[#F2F5FC] text-[#102A43] shadow-[0_2px_12px_rgba(255,255,255,0.12)]"
-                  : "text-white/75 hover:bg-white/10 hover:text-white",
+                  ? "bg-[#F2F5FC] text-[#102A43] shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
+                  : "text-white hover:bg-white/10",
               ].join(" ")}
             >
-              <Icon size={21} strokeWidth={1.9} />
-              <span className="max-w-full truncate text-[9px] font-medium">
+              <Icon
+                size={21}
+                strokeWidth={2}
+                className={active ? "text-[#102A43]" : "text-white"}
+              />
+
+              <span
+                className={[
+                  "w-full text-center text-[10px] font-semibold leading-tight",
+                  "whitespace-nowrap",
+                  active ? "text-[#102A43]" : "text-white",
+                ].join(" ")}
+              >
                 {item.label}
               </span>
             </Link>
@@ -344,14 +353,15 @@ export default function Sidebar() {
           aria-label="Log out"
           className={[
             "flex min-w-0 flex-1 flex-col items-center justify-center",
-            "gap-1 rounded-full px-2 py-1.5",
-            "text-white/75 transition-all duration-200",
+            "gap-1 rounded-full px-1.5 py-2",
+            "text-white transition-all duration-200",
             "hover:bg-red-400/15 hover:text-red-300",
             "disabled:opacity-50",
           ].join(" ")}
         >
-          <LogOut size={21} strokeWidth={1.9} />
-          <span className="text-[9px] font-medium">
+          <LogOut size={21} strokeWidth={2} />
+
+          <span className="whitespace-nowrap text-center text-[10px] font-semibold leading-tight">
             {loggingOut ? "Wait..." : "Log out"}
           </span>
         </button>
