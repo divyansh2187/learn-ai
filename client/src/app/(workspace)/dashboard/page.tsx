@@ -295,14 +295,12 @@ export default function DashboardPage() {
         <header className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <span className="text-sm font-medium tracking-[-0.04em] sm:text-base">
-                Learn<span className="text-[#8BD6FF]">AI</span>
-              </span>
+              Learn<span className="text-[#8BD6FF]">AI</span>
+            </span>
 
             <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Dashboard
             </h1>
-
-           
           </div>
 
           <Link href="/courses/create" className="liquid-metal-button">
@@ -909,10 +907,13 @@ export default function DashboardPage() {
 
             <Link
               href="/courses/create"
-              className="relative mt-2 inline-flex items-center gap-2 text-xs font-semibold text-[#61C5FA] transition hover:text-white"
+              className="group relative isolate inline-flex min-h-[76px] w-full max-w-[340px] self-center items-center justify-center gap-3 overflow-hidden rounded-full border border-[#DCEBFF]/80 bg-[linear-gradient(180deg,#111A29_0%,#050A12_100%)] px-7 text-white shadow-[0_0_0_1px_rgba(120,190,255,0.22),0_0_22px_rgba(92,190,255,0.12),inset_0_1px_2px_rgba(255,255,255,0.18),inset_0_-8px_18px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-[#BDEBFF] hover:shadow-[0_0_0_1px_rgba(120,190,255,0.35),0_0_30px_rgba(92,190,255,0.22),inset_0_1px_2px_rgba(255,255,255,0.2)] sm:w-auto sm:min-w-[320px] sm:self-auto"
             >
-              <Plus size={14} />
-              Create a course
+              <Plus size={24} strokeWidth={1.8} className="shrink-0" />
+
+              <span className="whitespace-nowrap text-[21px] font-medium tracking-[-0.035em] sm:text-[23px]">
+                Create new course
+              </span>
             </Link>
 
             <Link
@@ -1164,8 +1165,8 @@ function MetricCard({
   const style = styles[color];
 
   return (
-<article
-  className={`${glass} relative min-w-0 overflow-hidden rounded-[20px]
+    <article
+      className={`${glass} relative min-w-0 overflow-hidden rounded-[20px]
     border border-white/[0.12]
     p-3 backdrop-blur-xl backdrop-saturate-150
     shadow-[0_8px_32px_rgba(0,0,0,0.20)]
@@ -1174,8 +1175,7 @@ function MetricCard({
         ? "bg-gradient-to-br from-[#0f0fc4] to-[#8BD6FF] ,  border-0"
         : "bg-[#101722]/75"
     }`}
->
-    
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.025] via-transparent to-[#2684FF]/[0.025]"
