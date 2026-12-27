@@ -272,7 +272,7 @@ export default function DashboardPage() {
   );
 
   return (
-    <main className="relative isolate min-h-screen w-full min-w-0 overflow-x-clip px-3 py-3 text-white sm:px-5 sm:py-4 lg:px-6">
+    <main className="relative isolate min-h-screen w-full min-w-0 overflow-x-clip px-3 pt-3 pb-28 text-white sm:px-5 sm:py-4 sm:pb-10 lg:px-6">
       {/* Subtle login-page grid */}
       <div
         aria-hidden="true"
